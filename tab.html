@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Vật lý &amp; Hóa học</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #0f172a;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    padding: 14px 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+    color: #fff;
+  }
+  .tab-btn.active { opacity: 1; }
+  .tab-vatly { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .tab-hoahoc { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+  .frame-wrap {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 64px);
+    background: #fff;
+  }
+  iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+    display: none;
+  }
+  iframe.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab-btn tab-vatly active" onclick="chonTab('vatly')">📘 Vật lý</button>
+    <button class="tab-btn tab-hoahoc" onclick="chonTab('hoahoc')">🧪 Hóa học</button>
+  </div>
+  <div class="frame-wrap">
+    <iframe id="frame-vatly" class="show" src="index.html"></iframe>
+    <iframe id="frame-hoahoc" src="index1.html"></iframe>
+  </div>
+
+<script>
+function chonTab(ten) {
+  document.getElementById('frame-vatly').classList.toggle('show', ten === 'vatly');
+  document.getElementById('frame-hoahoc').classList.toggle('show', ten === 'hoahoc');
+  document.querySelector('.tab-vatly').classList.toggle('active', ten === 'vatly');
+  document.querySelector('.tab-hoahoc').classList.toggle('active', ten === 'hoahoc');
+}
+</script>
+</body>
+</html>
