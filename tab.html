@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn tập Vật lý - Hóa học - Sinh học</title>
+<title>Ôn tập Vật lý - Hóa học - Sinh học - Cơ thể người</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -20,8 +20,8 @@
   .tab-btn {
     flex: 1;
     border: none;
-    padding: 14px 10px;
-    font-size: 1rem;
+    padding: 14px 8px;
+    font-size: 0.95rem;
     font-weight: 700;
     border-radius: 12px 12px 0 0;
     cursor: pointer;
@@ -30,9 +30,10 @@
     color: #fff;
   }
   .tab-btn.active { opacity: 1; }
-  .tab-vatly  { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-  .tab-hoahoc { background: linear-gradient(135deg, #f97316, #ea580c); }
-  .tab-sinhhoc{ background: linear-gradient(135deg, #22c55e, #16a34a); }
+  .tab-vatly      { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .tab-hoahoc     { background: linear-gradient(135deg, #f97316, #ea580c); }
+  .tab-sinhhoc    { background: linear-gradient(135deg, #22c55e, #16a34a); }
+  .tab-cothenguoi { background: linear-gradient(135deg, #a855f7, #9333ea); }
 
   .frame-wrap {
     position: relative;
@@ -55,11 +56,13 @@
     <button class="tab-btn tab-vatly active" onclick="chonTab('vatly')">📘 Vật lý</button>
     <button class="tab-btn tab-hoahoc" onclick="chonTab('hoahoc')">🧪 Hóa học</button>
     <button class="tab-btn tab-sinhhoc" onclick="chonTab('sinhhoc')">🧬 Sinh học</button>
+    <button class="tab-btn tab-cothenguoi" onclick="chonTab('cothenguoi')">🫀 Cơ thể người</button>
   </div>
   <div class="frame-wrap">
     <iframe id="frame-vatly" class="show" src="index.html"></iframe>
     <iframe id="frame-hoahoc" src="index1.html"></iframe>
-  <iframe id="frame-sinhhoc" src="index2.html?v=2"></iframe>
+    <iframe id="frame-sinhhoc" src="index2.html?v=2"></iframe>
+    <iframe id="frame-cothenguoi" src="cothenguoi.html"></iframe>
   </div>
 
 <script>
@@ -67,9 +70,11 @@ function chonTab(ten) {
   document.getElementById('frame-vatly').classList.toggle('show', ten === 'vatly');
   document.getElementById('frame-hoahoc').classList.toggle('show', ten === 'hoahoc');
   document.getElementById('frame-sinhhoc').classList.toggle('show', ten === 'sinhhoc');
+  document.getElementById('frame-cothenguoi').classList.toggle('show', ten === 'cothenguoi');
   document.querySelector('.tab-vatly').classList.toggle('active', ten === 'vatly');
   document.querySelector('.tab-hoahoc').classList.toggle('active', ten === 'hoahoc');
   document.querySelector('.tab-sinhhoc').classList.toggle('active', ten === 'sinhhoc');
+  document.querySelector('.tab-cothenguoi').classList.toggle('active', ten === 'cothenguoi');
 }
 </script>
 </body>
